@@ -1,0 +1,113 @@
+ body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4; /* Fundo claro para melhor leitura */
+    color: #333; /* Cor do texto */
+}
+
+/* Estilo da estrutura principal */
+.pagina {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+}
+
+/* Cabeçalho principal */
+.header-principal {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Estilo do título principal */
+.titulo {
+    font-size: clamp(1.5rem, 4vw, 2.5rem); /* tamanho responsivo */
+    color: #174b3a; 
+    margin-bottom: 1rem;
+    bottom: 30px;
+    position: relative;
+}
+
+
+
+/* Estilo da logo */
+.logo-header {
+    left: 20px;
+    top: 20px;
+    position: fixed;
+    display: flex;
+    max-width: 150px; /* Tamanho fixo para a logo */
+    margin: 0 auto;
+    border-radius: 8px; /* Bordas arredondadas */
+}
+
+/* Seção de conteúdo */
+.conteudo {
+    max-width: 800px;
+    text-align: justify;
+    line-height: 1.6;
+}
+
+/* Informações adicionais */
+.informacao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1.5rem 0;
+}
+
+/* Imagem dentro da seção de informações */
+.informacao img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+.imagem-curso-ti {
+    max-width: 100px;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 1rem;
+    position: fixed;
+    left: 280px;
+}
+
+.imagem-ar-condicionado {
+    max-width: 100px;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 1rem;
+    position: fixed;
+    left: 480px;
+}
+
+.imagem-eletrica {
+    max-width: 100px;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 1rem;
+    position: fixed;
+    left: 680px;
+}
+
+.imagem-mecanica {
+    max-width: 100px;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 1rem;
+    position: fixed;
+    left: 880px;
+}
+
+.imagem-automacao{
+    max-width: 100px;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 1rem;
+    position: fixed;
+    left: 1080px;
+}
