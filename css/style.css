@@ -24,11 +24,15 @@
 
 /* Estilo do título principal */
 .titulo {
+    display: block;
     font-size: clamp(1.5rem, 4vw, 2.5rem); /* tamanho responsivo */
     color: #174b3a; 
     margin-bottom: 1rem;
     bottom: 30px;
     position: relative;
+    background-color: #e0f7e9; /* Fundo verde claro */
+    padding: 20px 220px 20px; /* Espaçamento interno */
+    border-radius: 2rem;
 }
 
 
@@ -111,3 +115,79 @@
     position: fixed;
     left: 1080px;
 }
+
+/* Grade de cards da página de cursos */
+.grade-cursos {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.card-curso {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-curso img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.card-corpo {
+    padding: 1rem 1.25rem 1.25rem;
+}
+
+.card-corpo h2 {
+    color: #174b3a;
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+}
+
+.card-area {
+    margin: 0 0 1rem;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.card-dados {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+}
+
+.card-dados li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #eee;
+    line-height: 1.4;
+}
+
+.card-corpo h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    color: #174b3a;
+}
+
+.card-materias {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.card-materias li {
+    margin-bottom: 0.3rem;
+}
+
+@media (max-width: 720px) {
+    .pagina-cursos .titulo {
+        margin-top: 7rem;
+        bottom: 0;
+    }
+}
+
