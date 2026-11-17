@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça os cursos online da AKVA: TI, ar-condicionado, elétrica, mecânica e automação.">
+    <meta name="theme-color" content="#080a14">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>AKVA | Cursos</title>
+    <!-- Dados e login (carregam antes da página para proteger o acesso) -->
+    <script src="js/dados.js"></script>
+    <script src="js/auth.js"></script>
+    <script>Auth.exigirLogin();</script>
+</head>
+
+<body>
+
+    <header id="menu"></header>
+
+    <main class="container">
+
+        <section class="topo">
+            <span class="etiqueta" id="saudacao">Plataforma de ensino online</span>
+            <h1>Aprenda uma <span class="gradiente">profissão</span><br>no seu ritmo</h1>
+            <p class="lead">
+                Cursos para todos os níveis: iniciante, intermediário e avançado.
+                Escolha sua área e comece a aprender.
+            </p>
+            <div class="numeros">
+                <div class="numero"><strong id="n-areas">5</strong><span>áreas de ensino</span></div>
+                <div class="numero"><strong id="n-abertas">0</strong><span>com inscrições abertas</span></div>
+                <div class="numero"><strong>100%</strong><span>online</span></div>
+            </div>
+        </section>
+
+        <!-- Busca e filtros -->
+        <section class="ferramentas" aria-label="Buscar e filtrar cursos">
+            <div class="busca">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+                <input type="search" id="busca" placeholder="Buscar curso ou assunto (ex.: SQL, CLP, split)" aria-label="Buscar curso">
+            </div>
+            <div class="chips" id="chips">
+                <button class="chip" data-filtro="todos" aria-pressed="true" type="button">Todos</button>
+                <button class="chip" data-filtro="aberta" aria-pressed="false" type="button">Inscrições abertas</button>
+                <button class="chip" data-filtro="breve" aria-pressed="false" type="button">Em breve</button>
+            </div>
+        </section>
+
+        <!-- Lista de cursos (gerada pelo JavaScript a partir de js/dados.js) -->
+        <section class="grade" id="grade" aria-live="polite"></section>
+
+        <section class="chamada reveal">
+            <h2>Não sabe qual curso escolher?</h2>
+            <p>Compare carga horária, datas e matérias lado a lado e descubra qual combina com você.</p>
+            <a href="detalhes.html" class="btn btn-primary">Comparar e escolher</a>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>&copy; 2026 AKVA - Todos os direitos reservados</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        App.montarMenu('cursos');
+
+        const usuario = Auth.usuarioAtual();
+        if (usuario) document.getElementById('saudacao').textContent = 'Olá, ' + usuario.nome.split(' ')[0] + ' 👋';
+
+        // SVGs reaproveitados nos cartões da página de cursos.
+        const icoRelogio = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>';
+        const icoCalendario = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>';
+        const icoNuvem = '<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
+
+        const grade = document.getElementById('grade');
+        let filtro = 'todos';
+        let termo = '';
+
+        // Normaliza o texto: remove acentos e transforma tudo em minúsculas.
+        const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+        // Retorna o HTML de um cartão usando os dados de cada curso.
+        function card(c) {
+            const st = App.status(c);
+            return `
+            <article class="card-curso reveal" style="--c:${c.cor}">
+                <div class="card-topo">
+                    <div class="ico">${c.icone}</div>
+                    <span class="selo selo-${st.tipo}">${st.rotulo}</span>
+                </div>
+                <h2>${c.nome}</h2>
+                <p>${c.resumo}</p>
+                <div class="tags">
+                    <span class="tag">${icoRelogio}${c.cargaHoraria}h</span>
+                    <span class="tag">${icoCalendario}Início ${App.fmtData(c.inicio).slice(0, 5)}</span>
+                    <span class="tag">${icoNuvem}Online</span>
+                </div>
+                <a href="detalhes.html?curso=${c.id}" class="btn btn-ghost">Ver detalhes</a>
+            </article>`;
+        }
+
+        function render() {
+            // Encadeia os filtros de situação e busca antes de montar os cartões.
+            const lista = CURSOS.filter((c) => {
+                const st = App.status(c).tipo;
+                if (filtro !== 'todos' && st !== filtro) return false;
+                if (!termo) return true;
+                const alvo = norm([c.nome, c.resumo, ...c.modulos.flatMap((m) => [m.titulo, ...m.topicos])].join(' '));
+                return alvo.includes(termo);
+            });
+            grade.innerHTML = lista.length
+                ? lista.map(card).join('')
+                : '<div class="vazio">Nenhum curso encontrado. Tente outro termo ou limpe os filtros.</div>';
+            grade.querySelectorAll('.card-curso').forEach(App.brilhoNoMouse);
+            App.revelar(grade);
+        }
+
+        document.getElementById('n-abertas').textContent = CURSOS.filter((c) => App.status(c).tipo === 'aberta').length;
+        document.getElementById('n-areas').textContent = CURSOS.length;
+
+        document.getElementById('busca').addEventListener('input', (e) => {
+            termo = norm(e.target.value.trim());
+            render();
+        });
+
+        document.getElementById('chips').addEventListener('click', (e) => {
+            const b = e.target.closest('.chip');
+            if (!b) return;
+            filtro = b.dataset.filtro;
+            document.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+            render();
+        });
+
+        render();
+        App.revelar();
+    </script>
+</body>
+
+</html>

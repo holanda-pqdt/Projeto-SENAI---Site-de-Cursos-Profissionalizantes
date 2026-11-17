@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080a14">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>AKVA | Entrar</title>
+    <script src="js/dados.js"></script>
+    <script src="js/auth.js"></script>
+</head>
+
+<body>
+
+    <main class="login-pagina">
+
+        <!-- Lado da marca (esquerdo) -->
+        <section class="login-marca">
+            <a href="login.html" class="logo"><span class="logo-marca">A</span><span>AKVA</span></a>
+            <h1>Conecte-se ao conhecimento e <span class="gradiente">construa seu futuro</span></h1>
+            <p>Cursos práticos e atualizados para você aprender no seu próprio ritmo e se preparar para o mercado de trabalho.</p>
+            <div class="login-icones" id="login-icones" aria-hidden="true"></div>
+        </section>
+
+        <!-- Formulários -->
+        <section class="login-lado">
+            <div class="login-card">
+                <a href="login.html" class="logo"><span class="logo-marca">A</span><span>AKVA</span></a>
+
+                <div class="login-abas" role="tablist">
+                    <button type="button" role="tab" id="aba-entrar" aria-selected="true" aria-controls="form-entrar">Entrar</button>
+                    <button type="button" role="tab" id="aba-criar" aria-selected="false" aria-controls="form-criar">Criar conta</button>
+                </div>
+
+                <!-- LOGIN -->
+                <form id="form-entrar" class="painel-form" novalidate autocomplete="on">
+                    <h2>Bem-vindo de volta</h2>
+                    <p class="sub">Entre para ver os cursos e escolher o seu.</p>
+
+                    <div class="erro" id="erro-entrar" role="alert"></div>
+                    <div class="sucesso" id="ok-entrar" role="status"></div>
+
+                    <div class="campo">
+                        <label for="e-usuario">Usuário</label>
+                        <input type="text" id="e-usuario" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="seu.usuario" required>
+                    </div>
+                    <div class="campo">
+                        <label for="e-senha">Senha</label>
+                        <div class="campo-in">
+                            <input type="password" id="e-senha" name="password" autocomplete="current-password" placeholder="••••••••" required>
+                            <button type="button" class="olho" data-alvo="e-senha" aria-label="Mostrar senha"></button>
+                        </div>
+                    </div>
+                    <label class="lembrar"><input type="checkbox" id="e-lembrar" checked> Manter conectado neste dispositivo</label>
+                    <button class="btn btn-primary btn-bloco" type="submit" id="btn-entrar">Entrar</button>
+                    <p class="login-rodape-link">Ainda não tem conta? <button type="button" data-ir="criar">Criar conta</button></p>
+                </form>
+
+                <!-- CADASTRO -->
+                <form id="form-criar" class="painel-form" novalidate autocomplete="on" hidden>
+                    <h2>Crie sua conta</h2>
+                    <p class="sub">Leva menos de um minuto.</p>
+
+                    <div class="erro" id="erro-criar" role="alert"></div>
+
+                    <div class="campo">
+                        <label for="c-nome">Nome</label>
+                        <input type="text" id="c-nome" name="name" autocomplete="name" placeholder="Seu nome" required>
+                    </div>
+                    <div class="campo">
+                        <label for="c-usuario">Usuário</label>
+                        <input type="text" id="c-usuario" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="seu.usuario" required>
+                    </div>
+                    <div class="campo">
+                        <label for="c-senha">Senha</label>
+                        <div class="campo-in">
+                            <input type="password" id="c-senha" name="new-password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres" required>
+                            <button type="button" class="olho" data-alvo="c-senha" aria-label="Mostrar senha"></button>
+                        </div>
+                        <div class="forca" id="forca" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                        <div class="forca-txt" id="forca-txt"></div>
+                    </div>
+                    <div class="campo">
+                        <label for="c-senha2">Confirmar senha</label>
+                        <input type="password" id="c-senha2" name="new-password" autocomplete="new-password" placeholder="Repita a senha" required>
+                    </div>
+                    <button class="btn btn-primary btn-bloco" type="submit" id="btn-criar">Criar conta e entrar</button>
+                    <p class="login-rodape-link">Já tem conta? <button type="button" data-ir="entrar">Entrar</button></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        const params = new URLSearchParams(location.search);
+        const destino = Auth.destinoSeguro(params.get('next'));
+
+        // Quem já está logado vai direto para os cursos
+        if (Auth.usuarioAtual()) location.replace(destino);
+
+        // Ícones flutuantes de cada área
+        document.getElementById('login-icones').innerHTML = CURSOS
+            .map((c) => `<div class="ico" style="--c:${c.cor}" title="${c.nome}">${c.icone}</div>`).join('');
+
+        // Botão de mostrar/ocultar senha
+        const olhoAberto = '<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+        const olhoFechado = '<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+        document.querySelectorAll('.olho').forEach((b) => {
+            b.innerHTML = olhoAberto;
+            b.addEventListener('click', () => {
+                const input = document.getElementById(b.dataset.alvo);
+                const mostrar = input.type === 'password';
+                input.type = mostrar ? 'text' : 'password';
+                b.innerHTML = mostrar ? olhoFechado : olhoAberto;
+                b.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+            });
+        });
+
+        // Troca entre as abas Entrar / Criar conta
+        const formEntrar = document.getElementById('form-entrar');
+        const formCriar = document.getElementById('form-criar');
+        function mostrarAba(qual) {
+            const entrar = qual === 'entrar';
+            formEntrar.hidden = !entrar;
+            formCriar.hidden = entrar;
+            document.getElementById('aba-entrar').setAttribute('aria-selected', entrar);
+            document.getElementById('aba-criar').setAttribute('aria-selected', !entrar);
+            (entrar ? document.getElementById('e-usuario') : document.getElementById('c-nome')).focus();
+        }
+        document.getElementById('aba-entrar').onclick = () => mostrarAba('entrar');
+        document.getElementById('aba-criar').onclick = () => mostrarAba('criar');
+        document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => mostrarAba(b.dataset.ir)));
+
+        function mostrarErro(id, msg) {
+            const el = document.getElementById(id);
+            el.classList.remove('mostra');
+            void el.offsetWidth; // reinicia a animação
+            el.textContent = msg;
+            el.classList.add('mostra');
+        }
+        const limparErro = (id) => document.getElementById(id).classList.remove('mostra');
+
+        // Medidor de força da senha
+        const forcaBarras = document.querySelectorAll('#forca i');
+        const cores = ['#f87171', '#fb923c', '#fbbf24', '#34d399'];
+        const rotulos = ['Muito fraca', 'Fraca', 'Boa', 'Forte'];
+        document.getElementById('c-senha').addEventListener('input', (e) => {
+            const s = e.target.value;
+            let n = 0;
+            if (s.length >= 6) n++;
+            if (s.length >= 10) n++;
+            if (/[A-Z]/.test(s) && /[a-z]/.test(s)) n++;
+            if (/\d/.test(s) && /[^A-Za-z0-9]/.test(s)) n++;
+            forcaBarras.forEach((b, i) => b.style.background = s && i < Math.max(n, 1) ? cores[Math.max(n, 1) - 1] : '');
+            document.getElementById('forca-txt').textContent = s ? rotulos[Math.max(n, 1) - 1] : '';
+        });
+
+        // ---------- Login ----------
+        formEntrar.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            limparErro('erro-entrar');
+            const btn = document.getElementById('btn-entrar');
+            btn.disabled = true;
+            btn.textContent = 'Entrando...';
+            try {
+                await Auth.entrar({
+                    usuario: document.getElementById('e-usuario').value,
+                    senha: document.getElementById('e-senha').value,
+                    lembrar: document.getElementById('e-lembrar').checked
+                });
+                location.replace(destino);
+            } catch (err) {
+                mostrarErro('erro-entrar', err.message);
+                btn.disabled = false;
+                btn.textContent = 'Entrar';
+                document.getElementById('e-senha').select();
+            }
+        });
+
+        // ---------- Cadastro ----------
+        formCriar.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            limparErro('erro-criar');
+            const senha = document.getElementById('c-senha').value;
+            if (senha !== document.getElementById('c-senha2').value) {
+                mostrarErro('erro-criar', 'As senhas não conferem.');
+                return;
+            }
+            const btn = document.getElementById('btn-criar');
+            btn.disabled = true;
+            btn.textContent = 'Criando...';
+            try {
+                const usuario = await Auth.cadastrar({
+                    nome: document.getElementById('c-nome').value,
+                    usuario: document.getElementById('c-usuario').value,
+                    senha
+                });
+                await Auth.entrar({ usuario, senha, lembrar: true });
+                location.replace(destino);
+            } catch (err) {
+                mostrarErro('erro-criar', err.message);
+                btn.disabled = false;
+                btn.textContent = 'Criar conta e entrar';
+            }
+        });
+
+        // Mensagem após sair
+        if (params.get('next')) {
+            const ok = document.getElementById('ok-entrar');
+            ok.textContent = 'Faça login para acessar essa página.';
+            ok.classList.add('mostra');
+        }
+    </script>
+</body>
+
+</html>

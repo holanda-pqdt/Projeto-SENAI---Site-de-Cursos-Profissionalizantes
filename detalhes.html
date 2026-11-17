@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Veja carga horária, datas de inscrição e matérias de cada curso da AKVA e escolha o seu.">
+    <meta name="theme-color" content="#080a14">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>AKVA | Detalhes dos cursos</title>
+    <script src="js/dados.js"></script>
+    <script src="js/auth.js"></script>
+    <script>Auth.exigirLogin();</script>
+</head>
+
+<body>
+
+    <header id="menu"></header>
+
+    <main class="container">
+
+        <section class="topo">
+            <span class="etiqueta">Guia de escolha</span>
+            <h1>Qual curso é o <span class="gradiente">ideal</span> para você?</h1>
+            <p class="lead">
+                Veja carga horária, datas de inscrição, matérias e requisitos.
+                Salve seus favoritos e compare tudo no final da página.
+            </p>
+        </section>
+
+        <!-- Ajuda para escolher -->
+        <section class="guia reveal" aria-labelledby="guia-titulo">
+            <h2 id="guia-titulo">Não sabe por onde começar?</h2>
+            <p>Escolha o que mais combina com você e destacamos os cursos indicados.</p>
+            <div class="chips" id="guia-chips">
+                <button class="chip" type="button" data-ids="ti,automacao">💻 Gosto de computadores e programação</button>
+                <button class="chip" type="button" data-ids="eletrica,ar">🔌 Quero trabalhar com instalações</button>
+                <button class="chip" type="button" data-ids="mecanica,automacao">🏭 Me interesso por máquinas e indústria</button>
+                <button class="chip" type="button" data-ids="rapido">⏱️ Quero começar o quanto antes</button>
+            </div>
+        </section>
+
+        <!-- Abas dos cursos -->
+        <div class="abas" id="abas" role="tablist" aria-label="Cursos"></div>
+
+        <!-- Painel de detalhes do curso selecionado -->
+        <section id="painel" role="tabpanel" aria-live="polite"></section>
+
+        <!-- Comparativo -->
+        <h2 class="secao-titulo">Compare os cursos</h2>
+        <p class="secao-sub">Clique em uma linha para ver os detalhes completos.</p>
+        <div class="tabela-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Curso</th>
+                        <th>Carga horária</th>
+                        <th>Duração</th>
+                        <th>Inscrições até</th>
+                        <th>Início</th>
+                        <th>Situação</th>
+                    </tr>
+                </thead>
+                <tbody id="comparativo"></tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <footer class="rodape">
+        <p>&copy; 2026 AKVA - Todos os direitos reservados</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        App.montarMenu('detalhes');
+
+        // Lê o curso indicado na URL ou usa o primeiro curso como padrão.
+        const params = new URLSearchParams(location.search);
+        let atual = CURSOS.find((c) => c.id === params.get('curso')) || CURSOS[0];
+
+        const abas = document.getElementById('abas');
+        const painel = document.getElementById('painel');
+        const comparativo = document.getElementById('comparativo');
+
+        const seta = '<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+
+        function renderAbas(sugeridos = []) {
+            abas.innerHTML = CURSOS.map((c) => `
+                <button class="aba ${sugeridos.includes(c.id) ? 'sugerido' : ''}" role="tab" id="aba-${c.id}"
+                        aria-selected="${c.id === atual.id}" tabindex="${c.id === atual.id ? 0 : -1}"
+                        data-id="${c.id}" style="--c:${c.cor}" type="button">
+                    <span class="ico ico-sm" style="--c:${c.cor}">${c.icone}</span>${c.curto}
+                </button>`).join('');
+        }
+
+        function renderPainel() {
+            const c = atual;
+            const st = App.status(c);
+            const favorito = App.interesses().includes(c.id);
+
+            // Porcentagem usada para preencher a barra do período de inscrição.
+            const pct = App.progressoInscricao(c);
+
+            painel.setAttribute('aria-labelledby', 'aba-' + c.id);
+            painel.innerHTML = `
+            <article class="detalhe" style="--c:${c.cor}">
+                <div class="detalhe-topo">
+                    <div class="ico ico-lg">${c.icone}</div>
+                    <div>
+                        <div class="detalhe-selos">
+                            <span class="selo selo-${st.tipo}">${st.rotulo}</span>
+                            <span class="selo selo-neutro">${c.nivel}</span>
+                            <span class="selo selo-neutro">${c.formato}</span>
+                        </div>
+                        <h2>${c.nome}</h2>
+                        <p>${c.resumo}</p>
+                        <div class="detalhe-acoes">
+                            <button class="btn btn-cor" id="btn-interesse" type="button" aria-pressed="${favorito}">
+                                ${favorito ? '✓ Curso salvo' : '＋ Tenho interesse'}
+                            </button>
+                            <a class="btn btn-ghost" href="#comparativo-topo" id="ir-comparar">Comparar cursos</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fatos">
+                    <div class="fato"><small>Carga horária</small><strong>${c.cargaHoraria} horas</strong></div>
+                    <div class="fato"><small>Duração</small><strong>${c.duracao}</strong></div>
+                    <div class="fato"><small>Início das aulas</small><strong>${App.fmtData(c.inicio)}</strong></div>
+                    <div class="fato"><small>Vagas</small><strong>${c.vagas}</strong></div>
+                </div>
+
+                <div class="janela">
+                    <div class="janela-linha">
+                        <span>Abertura: <b>${App.fmtData(c.inscricaoInicio)}</b></span>
+                        <span>Encerramento: <b>${App.fmtData(c.inscricaoFim)}</b></span>
+                    </div>
+                    <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}" aria-label="Período de inscrição">
+                        <i data-pct="${pct}"></i>
+                    </div>
+                    <p class="janela-texto">${st.texto}</p>
+                </div>
+
+                <div class="corpo">
+                    <section>
+                        <h3>Matérias do curso</h3>
+                        ${c.modulos.map((m, i) => `
+                        <details class="modulo" ${i === 0 ? 'open' : ''}>
+                            <summary><span class="n">${i + 1}</span>${m.titulo}${seta}</summary>
+                            <ul>${m.topicos.map((t) => `<li>${t}</li>`).join('')}</ul>
+                        </details>`).join('')}
+                    </section>
+                    <aside class="lateral">
+                        <div class="caixa"><h3>Para quem é</h3><p>${c.publico}</p></div>
+                        <div class="caixa"><h3>Você vai aprender a</h3><ul class="lista-check">${c.aprendera.map((t) => `<li>${t}</li>`).join('')}</ul></div>
+                        <div class="caixa"><h3>Requisitos</h3><ul class="lista-check">${c.requisitos.map((t) => `<li>${t}</li>`).join('')}</ul></div>
+                    </aside>
+                </div>
+            </article>`;
+
+            // anima a barra de inscrição
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                const barra = painel.querySelector('.barra i');
+                if (barra) barra.style.width = barra.dataset.pct + '%';
+            }));
+
+            //ao clicar no botão de interesse, alterna o estado do curso nos interesses do usuário  
+            document.getElementById('btn-interesse').addEventListener('click', (e) => {
+                const adicionado = App.alternarInteresse(c.id);
+                e.currentTarget.textContent = adicionado ? '✓ Curso salvo' : '＋ Tenho interesse';
+                e.currentTarget.setAttribute('aria-pressed', adicionado);
+                App.toast(adicionado ? `${c.nome} salvo nos seus interesses.` : `${c.nome} removido dos interesses.`, adicionado ? 'ok' : 'info');
+                renderComparativo();
+            });
+
+            //ao clicar no comparar desce a rolagem na pagina até a tabela comparativa
+            document.getElementById('ir-comparar').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector('.secao-titulo').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+        
+        // adiciona uma estrela de favorito na tabela comparativa para cursos que estão nos interesses do usuário
+        function renderComparativo() {
+            const salvos = App.interesses();
+            comparativo.innerHTML = CURSOS.map((c) => {
+                const st = App.status(c);
+                return `
+                <tr data-id="${c.id}" tabindex="0" class="${c.id === atual.id ? 'atual' : ''}" style="--c:${c.cor}">
+                    <td><div class="celula-nome"><span class="ico ico-sm">${c.icone}</span>${c.nome}${salvos.includes(c.id) ? ' <span title="Nos seus interesses">⭐</span>' : ''}</div></td>
+                    <td>${c.cargaHoraria}h</td>
+                    <td>${c.duracao}</td>
+                    <td>${App.fmtData(c.inscricaoFim)}</td>
+                    <td>${App.fmtData(c.inicio)}</td>
+                    <td><span class="selo selo-${st.tipo}">${st.rotulo}</span></td>
+                </tr>`;
+            }).join('');
+        }
+
+        function selecionar(id, rolar = false) {
+            atual = CURSOS.find((c) => c.id === id) || atual;
+            // Atualiza a URL sem recarregar a página, ou seja, se mantém na pagina de forma estatica, mas o parâmetro da URL muda para o curso selecionado.
+            history.replaceState(null, '', '?curso=' + atual.id);
+            renderAbas();
+            renderPainel();
+            renderComparativo();
+            if (rolar) abas.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Guia de escolha
+        document.getElementById('guia-chips').addEventListener('click', (e) => {
+            const b = e.target.closest('.chip');
+            if (!b) return;
+            document.querySelectorAll('#guia-chips .chip').forEach((x) => x.classList.toggle('ativo', x === b));
+
+            let ids = b.dataset.ids.split(',');
+            if (ids[0] === 'rapido') {
+                // curso com inscrição aberta e início mais próximo
+                const abertos = CURSOS.filter((c) => App.status(c).tipo !== 'encerrada')
+                    .sort((a, b2) => a.inicio.localeCompare(b2.inicio));
+                ids = abertos.slice(0, 2).map((c) => c.id);
+            }
+            atual = CURSOS.find((c) => c.id === ids[0]);
+            history.replaceState(null, '', '?curso=' + atual.id);
+            renderAbas(ids);
+            renderPainel();
+            renderComparativo();
+            const nomes = ids.map((id) => CURSOS.find((c) => c.id === id).curto).join(' e ');
+            App.toast('Indicados para você: ' + nomes, 'info');
+        });
+
+        document.getElementById('comparativo').closest('.tabela-wrap').id = 'comparativo-topo';
+
+        renderAbas();
+        renderPainel();
+        renderComparativo();
+        App.revelar();
+    </script>
+</body>
+
+</html>
