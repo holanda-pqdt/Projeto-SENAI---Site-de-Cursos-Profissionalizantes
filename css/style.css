@@ -1,0 +1,358 @@
+:root {
+    color-scheme: light;
+    /* Cores centralizadas para manter a identidade visual consistente no site. */
+    --verde-escuro: #174b3a;
+    --verde: #247456;
+    --verde-claro: #e8f4ed;
+    --texto: #24332c;
+    --texto-suave: #617168;
+    --fundo: #f6f8f6;
+}
+
+/* Faz largura e altura incluírem o preenchimento e as bordas dos elementos. */
+* {
+    box-sizing: border-box;
+}
+
+/* Estilos básicos compartilhados pelas páginas. */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+a {
+    color: inherit;
+}
+
+/* Limita a largura do conteúdo e centraliza a página em telas grandes. */
+.pagina {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    padding: 2rem clamp(1rem, 5vw, 3.5rem) 4rem;
+}
+
+/* Organiza o logotipo e o título no cabeçalho; o logotipo fica à esquerda. */
+.header-principal {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+    margin-bottom: 2.5rem;
+}
+
+/* Posiciona o link do logotipo à esquerda sem interferir na centralização do título. */
+.link-logo {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    border-radius: 12px;
+}
+
+/* Define o tamanho da imagem e evita distorção no recorte do logotipo. */
+.logo-header {
+    display: block;
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 5px 16px rgba(23, 75, 58, 0.12);
+}
+
+/* O tamanho do título se ajusta à largura da tela sem perder legibilidade. */
+.titulo {
+    margin: 0;
+    color: var(--verde-escuro);
+    font-size: clamp(1.7rem, 4vw, 2.8rem);
+    line-height: 1.15;
+    text-align: center;
+}
+
+/* Área de texto centralizada, com largura confortável para leitura. */
+.conteudo {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.75;
+}
+
+/* Apresentação da página inicial, destacada por fundo suave e bordas arredondadas. */
+.apresentacao {
+    max-width: 900px;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    background: linear-gradient(135deg, #e8f4ed, #f1f7f2);
+    border: 1px solid #dcebe1;
+    border-radius: 24px;
+    box-shadow: 0 16px 40px rgba(23, 75, 58, 0.07);
+}
+
+/* Pequenos rótulos em caixa alta usados para introduzir seções. */
+.etiqueta {
+    margin: 0 0 0.6rem;
+    color: var(--verde);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* Mantém os títulos da apresentação e da seção de cursos com o mesmo estilo. */
+.apresentacao h2,
+.cabecalho-secao h2 {
+    margin: 0;
+    color: var(--verde-escuro);
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    line-height: 1.25;
+}
+
+/* Reduz a largura dos parágrafos e usa uma cor mais suave para o texto auxiliar. */
+.apresentacao > p:not(.etiqueta) {
+    max-width: 720px;
+    color: var(--texto-suave);
+}
+
+/* Botão de chamada para ação e mudança de cor/posição ao passar o mouse. */
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    background: var(--verde-escuro);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+    background: var(--verde);
+}
+
+/* Espaçamento e alinhamento da seção que apresenta as áreas de cursos. */
+.secao-destaques {
+    margin-top: 4rem;
+}
+
+/* Separa o título da seção do link que leva à lista completa de cursos. */
+.cabecalho-secao {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+/* Link para a página com todos os cursos. */
+.link-todos {
+    color: var(--verde);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.link-todos:hover {
+    text-decoration: underline;
+}
+
+/* Grade adaptável: cria colunas conforme o espaço disponível. */
+.grade-destaques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+/* Card clicável da página inicial, com imagem e texto sobreposto. */
+.destaque-curso {
+    position: relative;
+    display: block;
+    min-height: 190px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--verde-escuro);
+    box-shadow: 0 8px 20px rgba(23, 75, 58, 0.12);
+    text-decoration: none;
+}
+
+/* A imagem preenche o card e amplia suavemente durante a interação. */
+.destaque-curso img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    transition: transform 220ms ease;
+}
+
+/* Degradê escuro no rodapé da imagem para manter o título legível. */
+.destaque-curso::after {
+    position: absolute;
+    inset: 30% 0 0;
+    background: linear-gradient(transparent, rgba(10, 30, 21, 0.86));
+    content: "";
+}
+
+/* Posiciona o nome da área sobre o degradê do card. */
+.destaque-curso span {
+    position: absolute;
+    z-index: 1;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.destaque-curso:hover img {
+    transform: scale(1.05);
+}
+
+/* Indica visualmente o foco do teclado nos links e botões interativos. */
+.link-logo:focus-visible,
+.botao:focus-visible,
+.link-todos:focus-visible,
+.destaque-curso:focus-visible {
+    outline: 3px solid #e8a43a;
+    outline-offset: 4px;
+}
+
+/* Lista de cursos: cards organizados em colunas que se adaptam à largura. */
+.grade-cursos {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* Cartão individual de curso, com sombra e pequena elevação ao passar o mouse. */
+.card-curso {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e7ece8;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(31, 52, 41, 0.08);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.card-curso:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(31, 52, 41, 0.12);
+}
+
+/* Imagens dos cursos têm altura uniforme sem distorcer o conteúdo. */
+.card-curso img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Espaçamento interno do texto e das informações de cada curso. */
+.card-corpo {
+    padding: 1.25rem;
+}
+
+/* Nome e área de atuação exibidos no início do cartão. */
+.card-corpo h2 {
+    margin: 0 0 0.35rem;
+    color: var(--verde-escuro);
+    font-size: 1.25rem;
+}
+
+.card-area {
+    margin: 0 0 1rem;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+/* Informações práticas do curso, separadas por linhas para facilitar a leitura. */
+.card-dados {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.card-dados li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #edf1ee;
+    line-height: 1.45;
+}
+
+/* Estilo do subtítulo e da lista de matérias do curso. */
+.card-corpo h3 {
+    margin: 0 0 0.5rem;
+    color: var(--verde-escuro);
+    font-size: 1rem;
+}
+
+.card-materias {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.card-materias li {
+    margin-bottom: 0.3rem;
+}
+
+/* Ajustes para telas menores: cabeçalho compacto e grade de destaques flexível. */
+@media (max-width: 720px) {
+    .pagina {
+        padding-top: 1rem;
+    }
+
+    .header-principal {
+        min-height: 82px;
+        margin-bottom: 1.5rem;
+        padding-left: 64px;
+    }
+
+    .link-logo {
+        left: 0;
+    }
+
+    .logo-header {
+        width: 54px;
+        height: 54px;
+    }
+
+    .titulo {
+        font-size: clamp(1.35rem, 6vw, 2rem);
+    }
+
+    .pagina-cursos .titulo {
+        margin-top: 0;
+    }
+
+    .cabecalho-secao {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .secao-destaques {
+        margin-top: 3rem;
+    }
+
+    .grade-destaques {
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    }
+}
+
+/* Respeita a preferência do usuário por menos animações e transições. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
